@@ -23,18 +23,17 @@ STARD-GNN (**S**emantic-**T**opology **A**nisotropic **R**eaction-**D**iffusion 
 
 ## Environment
 
-The code was developed with Python 3.9 and PyTorch 2.x on a single RTX 4090; a CPU-only PyTorch build also runs the small graphs. Packages and version requirements:
+The code was developed with Python 3.9 and PyTorch 2.x on a single RTX 4090. Packages and version requirements:
 
-| Package | Version | Used for |
-|---------|---------|----------|
-| Python | >= 3.9 | |
-| torch | >= 2.0 | tensors, autograd, AMP |
-| torch-geometric | >= 2.3 | `Data` container for the graph |
-| numpy | >= 1.23 | array ops |
-| scipy | >= 1.9 | sparse adjacency, `eigsh` for spectral features |
-| scikit-learn | >= 1.2 | AP / AUC, feature normalisation |
-| pandas | >= 1.5 | CSV data loaders |
-| networkx | >= 2.8 | BlogCatalog structural features |
+| Package | Version |
+|---------|---------|
+| torch | >= 2.0 |
+| torch-geometric | >= 2.3 |
+| numpy | >= 1.23 |
+| scipy | >= 1.9 |
+| scikit-learn | >= 1.2 |
+| pandas | >= 1.5 |
+| networkx | >= 2.8 |
 
 Install the PyTorch build that matches your CUDA version first, then the rest:
 
@@ -62,66 +61,13 @@ All datasets use a 6:2:2 train/validation/test split. BlogCatalog features are s
 
 ## Training
 
-`main.py` is the entry point for PCG, HumLoc, DBLP and BlogCatalog (`main_ppi.py` and `main_delve.py` are the PPI and Delve variants). Every hyperparameter is a command-line flag; the command below reproduces our HumLoc setting.
+Scripts print Macro/Micro AP and AUC on validation and test, and report the mean ± std over runs.
 
 ```bash
-python main.py --data humloc \
-  --epochs 300 --runs 5 --seed 7 \
-  --lr 0.02 --weight_decay 1e-4 --dropout 0.7 \
-  --D 128 --r 64 --K 2.5 --alpha 0.9 --beta 0.0 \
-  --num-steps 4 --num-wells 3 --tau 0.25 --well-range 2.0 \
-  --num-diff-layers 3 --gamma 0.5 --rho 0.3 \
-  --sparse 0.001 --amp 0 \
-  --walk-length 50 --context-size 5 --walks-per-node 5 \
-  --num-neg 5 --rw-epoch 20 --rw-lr 0.001 --rw-batch-size 4096
+python main.py --data humloc --epochs 300 --runs 5
 ```
 
-Optimisation and schedule:
-
-| Flag | Value | Meaning |
-|------|-------|---------|
-| `--epochs` | 300 | maximum training epochs, evaluated every 20 |
-| `--runs` | 5 | runs averaged for the reported mean ± std |
-| `--seed` | 7 | base seed; run `i` uses `seed + i` and split `i mod 3` |
-| `--lr` | 0.02 | Adam learning rate |
-| `--weight_decay` | 1e-4 | Adam weight decay |
-| `--dropout` | 0.7 | dropout in the encoder and classifier |
-| `--sparse` | 0.001 | weight of the sparsity regulariser on `Q` |
-| `--amp` | 0 | mixed precision off (`1` to enable) |
-
-Model:
-
-| Flag | Value | Meaning |
-|------|-------|---------|
-| `--D` | 128 | embedding dimension for the topological channel |
-| `--r` | 64 | semantic rank `r` of the low-rank STAD factorisation |
-| `--K` | 2.5 | gradient threshold `K` of the multi-well potential |
-| `--alpha` | 0.9 | initial diffusion coefficient |
-| `--beta` | 0.0 | initial reaction coefficient |
-| `--num-steps` | 4 | reaction-diffusion steps `T` on the semantic channel |
-| `--num-wells` | 3 | number of wells `M` |
-| `--tau` | 0.25 | well temperature `τ` |
-| `--well-range` | 2.0 | well initialisation range |
-| `--num-diff-layers` | 3 | multi-scale diffusion layers `L` on the topological channel |
-| `--gamma` | 0.5 | distance decay `γ` of the walk kernel |
-| `--rho` | 0.3 | step size `ρ` of the iterative diffusion `R_τ` |
-
-Random-walk embedding (trained once, then cached):
-
-| Flag | Value | Meaning |
-|------|-------|---------|
-| `--walk-length` | 50 | nodes per walk |
-| `--context-size` | 5 | skip-gram window |
-| `--walks-per-node` | 5 | walks sampled per node |
-| `--num-neg` | 5 | negative samples per pair |
-| `--rw-epoch` | 20 | epochs for the walk embedding |
-| `--rw-lr` | 0.001 | learning rate for the walk embedding |
-| `--rw-batch-size` | 4096 | pairs per batch |
-| `--rw-cache-dir` | `./data/rw_cache` | where walk embeddings and `R_τ` are cached |
-
-Training uses `BCEWithLogits` with `pos_weight` per label (computed on the training split and clamped to `[1, 5]`), plus the sparsity term. Evaluation runs every 20 epochs on the validation split, and training stops after 2 evaluations without improvement in `Macro AUC + Macro AP`; the best checkpoint is kept in `./data/checkpoints/`.
-
-Per epoch the script prints Macro/Micro AP and AUC on validation and test, and finishes with the mean ± std over runs. The final configuration is written to `log/<dataset>.config`.
+`main_ppi.py` and `main_delve.py` run PPI and Delve with the same interface. All hyperparameters are command-line flags; defaults live in each script.
 
 ## Citation
 
