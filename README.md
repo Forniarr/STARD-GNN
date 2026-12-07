@@ -7,6 +7,7 @@ STARD-GNN (**S**emantic-**T**opology **A**nisotropic **R**eaction-**D**iffusion 
 <p align="center">
   <img src="assets/overview.png" width="100%" alt="STARD-GNN framework overview">
 </p>
+
 ## Repository structure
 
 ```
@@ -15,15 +16,16 @@ STARD-GNN (**S**emantic-**T**opology **A**nisotropic **R**eaction-**D**iffusion 
 ├── main_ppi.py              # entry for PPI (long schedule, AMP on, seed 7)
 ├── main_delve.py            # entry for Delve (memory-chunked variant)
 ├── model.py                 # STAD encoder, random-walk embedding, topo diffusion, fusion model
+├── model_ppi.py             # PPI variant of model.py
 ├── model_delve.py           # chunked version of model.py for the 1.2M-node Delve graph
-├── utils.py                 # dataset loaders, 6:2:2 split loading, early stopper
+├── utils.py                 # dataset loaders, split loading, early stopper
 ├── blog_feat_gen.py         # structural feature generation for BlogCatalog (cached)
 └── data/                    # datasets (not tracked, see data/README.md)
 ```
 
 ## Environment
 
-The code was developed with Python 3.9 and PyTorch 2.x on a single RTX 4090. Packages and version requirements:
+Requires Python 3.9+ and PyTorch 2.x, on a single GPU or on CPU. Packages and version requirements:
 
 | Package | Version |
 |---------|---------|
@@ -66,8 +68,6 @@ Scripts print Macro/Micro AP and AUC on validation and test, and report the mean
 ```bash
 python main.py --data humloc --epochs 300 --runs 5
 ```
-
-`main_ppi.py` and `main_delve.py` run PPI and Delve with the same interface. All hyperparameters are command-line flags; defaults live in each script.
 
 ## Citation
 
