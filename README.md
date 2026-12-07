@@ -59,7 +59,7 @@ The six benchmark datasets are not included in this repository. Please download 
 | PPI | 14,755 | 225,270 | 50 | 121 |
 | Delve | 1,229,280 | 4,322,275 | 300 | 20 |
 
-BlogCatalog features are structural descriptors (degree statistics, PageRank, clustering, core number, spectral positional encodings) computed on the fly from the edge list by `blog_feat_gen.py` and cached as `data/blogcatalog/features_structural.pt`.
+All datasets are split into training, validation, and test sets with a ratio of 6:2:2, except HumLoc, which follows the predefined data splits. BlogCatalog features are structural descriptors (degree statistics, PageRank, clustering, core number, spectral positional encodings) computed on the fly from the edge list by `blog_feat_gen.py` and cached as `data/blogcatalog/features_structural.pt`.
 
 ## Training
 
