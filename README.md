@@ -35,7 +35,7 @@ pip install -r requirements.txt
 
 ## Data preparation
 
-The six benchmark datasets are not included in this repository. Please download the archive below (1.4 GB) and unzip it at the repository root so that the `data/` folder matches the layout described in [`data/README.md`](data/README.md).
+The six benchmark datasets are not included in this repository. Please download the archive below and unzip it at the repository root so that the `data/` folder matches the layout described in [`data/README.md`](data/README.md).
 
 > **Download:** [STARD-GNN-data.zip (Google Drive)](https://drive.google.com/file/d/1U2Qr_YJ0MocSyoesjdpO2VOM9mnwnMY8/view?usp=drive_link)
 
@@ -63,7 +63,7 @@ python main.py --data humloc --epochs 300 --runs 5
 ```bibtex
 @inproceedings{stardgnn2027,
   title     = {What Should Flow Where, and for Which Label? Reaction-Diffusion Learning for Multi-Label Node Classification},
-  author    = {<TODO: author list>},
+  author    = {Liangru Chen and Tianqi Zhao and Xu Lin and Xiaofan Li and Meng Li and Haipeng Dai},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
   year      = {2027}
 }
