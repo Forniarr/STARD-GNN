@@ -35,9 +35,9 @@ pip install -r requirements.txt
 
 ## Data preparation
 
-The six benchmark datasets are not included in this repository (they total ~5 GB). Please download them from the link below and unpack so that the `data/` folder matches the layout described in [`data/README.md`](data/README.md).
+The six benchmark datasets are not included in this repository. Please download the archive below (1.4 GB) and unzip it at the repository root so that the `data/` folder matches the layout described in [`data/README.md`](data/README.md).
 
-> **Download:** `<TODO: Google Drive / Zenodo link>`
+> **Download:** [STARD-GNN-data.zip (Google Drive)](https://drive.google.com/file/d/1U2Qr_YJ0MocSyoesjdpO2VOM9mnwnMY8/view?usp=drive_link)
 
 | Dataset | # Nodes | # Edges | # Features | # Classes |
 |---------|---------|---------|------------|-----------|
