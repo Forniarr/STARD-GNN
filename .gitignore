@@ -1,0 +1,24 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+
+# Datasets and run artefacts
+data/*
+!data/README.md
+
+# Checkpoints / logs
+log/
+checkpoints/
+*.pt
+*.pth
+
+# Environments
+.venv/
+venv/
+.env
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
